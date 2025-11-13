@@ -1,0 +1,30 @@
+
+version: '3.8'
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass
+      POSTGRES_DB: salesdb
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  backend:
+    build: ./src/backend
+    command: npm run start:dev
+    environment:
+      DATABASE_URL: postgresql://user:pass@postgres:5432/salesdb
+    ports:
+      - '4000:4000'
+    depends_on:
+      - postgres
+  frontend:
+    build: ./src/frontend
+    ports:
+      - '3000:3000'
+    depends_on:
+      - backend
+volumes:
+  pgdata:

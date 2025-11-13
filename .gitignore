@@ -1,0 +1,9 @@
+
+venv/
+node_modules/
+dist/
+build/
+*.pyc
+__pycache__/
+/outputs/
+/logs/

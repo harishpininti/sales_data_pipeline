@@ -1,0 +1,3 @@
+timestamp,product_id,channel,quantity,price_per_unit
+2025-09-12 10:00:00,P789,physical_store,3,150
+2025-09-12 12:00:00,P999,physical_store,5,200

@@ -1,0 +1,5 @@
+timestamp,product_id,channel,quantity,price_per_unit
+2025-09-12 09:00:00,P123,web_app,2,500
+2025-09-12 09:10:00,P234,web_app,1,1000
+2025-09-12 10:00:00,P123,web_app,,500
+2025-09-12 11:00:00,,web_app,1,200
