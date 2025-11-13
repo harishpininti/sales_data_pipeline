@@ -1,5 +1,5 @@
-
 version: '3.8'
+
 services:
   postgres:
     image: postgres:15
@@ -11,20 +11,25 @@ services:
       - '5432:5432'
     volumes:
       - pgdata:/var/lib/postgresql/data
+
   backend:
     build: ./src/backend
     command: npm run start:dev
     environment:
       DATABASE_URL: postgresql://user:pass@postgres:5432/salesdb
     ports:
-      - '4000:4000'
+      - '4500:4500'
     depends_on:
       - postgres
+
   frontend:
     build: ./src/frontend
+    environment:
+      REACT_APP_API_URL: http://backend:4500
     ports:
       - '3000:3000'
     depends_on:
       - backend
+
 volumes:
   pgdata:
